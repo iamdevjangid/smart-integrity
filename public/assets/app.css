@@ -1,0 +1,75 @@
+/* Smart-Integrity Custom Styles (layered on Tailwind CSS) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: #f8fafc;
+    color: #0f172a;
+}
+
+.font-mono-code {
+    font-family: var(--font-mono);
+}
+
+/* Dual-panel sentence highlighting per Synopsis Section 2.2 & Module 5 */
+.sent-highlight {
+    display: inline;
+    padding: 2px 5px;
+    border-radius: 4px;
+    line-height: 1.85;
+    transition: all 0.15s ease;
+    cursor: pointer;
+}
+
+.sent-plagiarism {
+    background-color: #fef08a; /* Yellow highlight for plagiarized passages */
+    border-bottom: 2px solid #eab308;
+    color: #713f12;
+}
+.sent-plagiarism:hover, .sent-plagiarism.active {
+    background-color: #fde047;
+    box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.35);
+}
+
+.sent-ai {
+    background-color: #fecaca; /* Red highlight for AI-generated sentences */
+    border-bottom: 2px solid #ef4444;
+    color: #7f1d1d;
+}
+.sent-ai:hover, .sent-ai.active {
+    background-color: #fca5a5;
+    box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.35);
+}
+
+.sent-both {
+    background: linear-gradient(90deg, #fef08a 0%, #fecaca 100%);
+    border-bottom: 2px solid #dc2626;
+    color: #7f1d1d;
+}
+.sent-both:hover, .sent-both.active {
+    box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.35);
+}
+
+.sent-none {
+    color: #1e293b;
+}
+.sent-none:hover {
+    background-color: #f1f5f9;
+}
+
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    body {
+        background: #ffffff !important;
+    }
+    .print-break-avoid {
+        break-inside: avoid;
+    }
+}

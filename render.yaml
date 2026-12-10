@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: smart-integrity
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health.php
+    envVars:
+      - key: DB_DRIVER
+        value: auto
+      - key: NLP_API_URL
+        value: http://127.0.0.1:5000
