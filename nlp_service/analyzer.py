@@ -13,8 +13,14 @@ import re
 from collections import Counter
 from typing import Any
 
-import nltk
 from PyPDF2 import PdfReader
+
+try:
+    import nltk
+    _NLTK_IMPORTED = True
+except Exception:
+    nltk = None  # type: ignore[assignment]
+    _NLTK_IMPORTED = False
 
 try:
     from sklearn.feature_extraction.text import TfidfVectorizer
@@ -162,6 +168,8 @@ if not _SKLEARN_AVAILABLE:
 
 # Ensure NLTK tokenizer data is available if cached, without blocking offline startup
 def _ensure_nltk() -> bool:
+    if not _NLTK_IMPORTED or nltk is None:
+        return False
     try:
         nltk.data.find("tokenizers/punkt_tab")
         return True
